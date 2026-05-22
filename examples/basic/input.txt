@@ -1,0 +1,11 @@
+sum = a + 42
+x = y - z
+42
+a + b
+(x + y)
+result = (a + b) - c
+123
+id
+a = b = c
++
+()

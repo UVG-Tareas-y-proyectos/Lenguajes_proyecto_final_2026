@@ -1,0 +1,32 @@
+/* Grammar for simple assignment/expression language
+   Compatible with example.yal tokens.
+   Left-recursive — use with SLR(1) and LALR(1) parsers.
+
+   Tokens produced by YALex:
+     ID, INT, SUMA, RESTA, IGUAL, PARENI, PAREND
+*/
+
+%token ID INT SUMA RESTA IGUAL PARENI PAREND
+
+%%
+
+program:
+    stmt
+;
+
+stmt:
+    ID IGUAL expr
+    | expr
+;
+
+expr:
+    expr SUMA term
+    | expr RESTA term
+    | term
+;
+
+term:
+    PARENI expr PAREND
+    | ID
+    | INT
+;

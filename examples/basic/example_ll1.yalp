@@ -1,0 +1,51 @@
+/* Grammar for simple assignment/expression language — LL(1) version
+   Same tokens as example.yalp but WITHOUT left recursion.
+   Suitable for LL(1) predictive parsing.
+
+   Tokens produced by YALex:
+     ID, INT, SUMA, RESTA, IGUAL, PARENI, PAREND
+
+   Key transformations applied:
+     expr  -> term exprime         (left recursion eliminated)
+     exprime -> SUMA term exprime
+              | RESTA term exprime
+              | (epsilon)
+     stmt factored on first token to remove ambiguity
+*/
+
+%token ID INT SUMA RESTA IGUAL PARENI PAREND
+
+%%
+
+program:
+    stmt
+;
+
+/* stmt is factored: when we see ID, stmtprime decides
+   whether it is an assignment (IGUAL) or just an expression */
+stmt:
+    ID stmtprime
+    | INT exprime
+    | PARENI expr PAREND exprime
+;
+
+stmtprime:
+    IGUAL expr
+    | exprime
+;
+
+expr:
+    term exprime
+;
+
+exprime:
+    SUMA term exprime
+    | RESTA term exprime
+    |
+;
+
+term:
+    ID
+    | INT
+    | PARENI expr PAREND
+;

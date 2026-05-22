@@ -1,0 +1,19 @@
+{
+import sys
+from tok import Token
+}
+
+let DIGIT   = [0-9]
+let LETTER  = [a-zA-Z_]
+let ALNUM   = [a-zA-Z0-9_]
+
+rule gettoken =
+  [ \t]+           { return None }
+  [\n]             { return None }
+  {DIGIT}+         { return Token('INT',    lxm, line, col) }
+  {LETTER}{ALNUM}* { return Token('ID',     lxm, line, col) }
+  '+'              { return Token('SUMA',   lxm, line, col) }
+  '-'              { return Token('RESTA',  lxm, line, col) }
+  '='              { return Token('IGUAL',  lxm, line, col) }
+  '('              { return Token('PARENI', lxm, line, col) }
+  ')'              { return Token('PAREND', lxm, line, col) }
