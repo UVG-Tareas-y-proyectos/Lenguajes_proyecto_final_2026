@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4015" height="540" viewBox="0 0 4015 540">
+<style>text{font:12px Consolas,monospace}.node{fill:#f8fafc;stroke:#334155;stroke-width:1.2}.edge{stroke:#64748b;stroke-width:1.1}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line class="edge" x1="2025.0" y1="90" x2="155.0" y2="145"/>
+<line class="edge" x1="155.0" y1="280" x2="1770.0" y2="335"/>
+<line class="edge" x1="155.0" y1="185" x2="155.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="325.0" y2="145"/>
+<line class="edge" x1="325.0" y1="185" x2="325.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="495.0" y2="145"/>
+<line class="edge" x1="495.0" y1="185" x2="495.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="665.0" y2="145"/>
+<line class="edge" x1="665.0" y1="185" x2="665.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="835.0" y2="145"/>
+<line class="edge" x1="835.0" y1="185" x2="835.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="1005.0" y2="145"/>
+<line class="edge" x1="1005.0" y1="185" x2="1005.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="1175.0" y2="145"/>
+<line class="edge" x1="1175.0" y1="280" x2="1940.0" y2="335"/>
+<line class="edge" x1="1175.0" y1="185" x2="1175.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="1345.0" y2="145"/>
+<line class="edge" x1="1345.0" y1="280" x2="2110.0" y2="335"/>
+<line class="edge" x1="2280.0" y1="375" x2="2025.0" y2="430"/>
+<line class="edge" x1="1345.0" y1="280" x2="2280.0" y2="335"/>
+<line class="edge" x1="1345.0" y1="185" x2="1345.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="1515.0" y2="145"/>
+<line class="edge" x1="1515.0" y1="185" x2="1515.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="1685.0" y2="145"/>
+<line class="edge" x1="1685.0" y1="185" x2="1685.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="1855.0" y2="145"/>
+<line class="edge" x1="1855.0" y1="185" x2="1855.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="2025.0" y2="145"/>
+<line class="edge" x1="2025.0" y1="185" x2="2025.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="2195.0" y2="145"/>
+<line class="edge" x1="2195.0" y1="185" x2="2195.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="2365.0" y2="145"/>
+<line class="edge" x1="2365.0" y1="185" x2="2365.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="2535.0" y2="145"/>
+<line class="edge" x1="2535.0" y1="185" x2="2535.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="2705.0" y2="145"/>
+<line class="edge" x1="2705.0" y1="185" x2="2705.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="2875.0" y2="145"/>
+<line class="edge" x1="2875.0" y1="185" x2="2875.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="3045.0" y2="145"/>
+<line class="edge" x1="3045.0" y1="185" x2="3045.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="3215.0" y2="145"/>
+<line class="edge" x1="3215.0" y1="185" x2="3215.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="3385.0" y2="145"/>
+<line class="edge" x1="3385.0" y1="185" x2="3385.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="3555.0" y2="145"/>
+<line class="edge" x1="3555.0" y1="185" x2="3555.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="3725.0" y2="145"/>
+<line class="edge" x1="3725.0" y1="185" x2="3725.0" y2="240"/>
+<line class="edge" x1="2025.0" y1="90" x2="3895.0" y2="145"/>
+<line class="edge" x1="3895.0" y1="185" x2="3895.0" y2="240"/>
+<rect class="node" x="1980.5" y="50" width="89" height="40" rx="6"/>
+<text x="2025.0" y="74" text-anchor="middle">YALex rules</text>
+<rect class="node" x="93.0" y="145" width="124" height="40" rx="6"/>
+<text x="155.0" y="169" text-anchor="middle">rule 0: [ \t\n]+</text>
+<rect class="node" x="120.0" y="240" width="70" height="40" rx="6"/>
+<text x="155.0" y="264" text-anchor="middle">+</text>
+<rect class="node" x="1735.0" y="335" width="70" height="40" rx="6"/>
+<text x="1770.0" y="359" text-anchor="middle">[\t\n ]</text>
+<rect class="node" x="266.5" y="145" width="117" height="40" rx="6"/>
+<text x="325.0" y="169" text-anchor="middle">rule 1: &quot;class&quot;</text>
+<rect class="node" x="280.5" y="240" width="89" height="40" rx="6"/>
+<text x="325.0" y="264" text-anchor="middle">str 'class'</text>
+<rect class="node" x="443.5" y="145" width="103" height="40" rx="6"/>
+<text x="495.0" y="169" text-anchor="middle">rule 2: &quot;fun&quot;</text>
+<rect class="node" x="457.5" y="240" width="75" height="40" rx="6"/>
+<text x="495.0" y="264" text-anchor="middle">str 'fun'</text>
+<rect class="node" x="603.0" y="145" width="124" height="40" rx="6"/>
+<text x="665.0" y="169" text-anchor="middle">rule 3: &quot;return&quot;</text>
+<rect class="node" x="617.0" y="240" width="96" height="40" rx="6"/>
+<text x="665.0" y="264" text-anchor="middle">str 'return'</text>
+<rect class="node" x="787.0" y="145" width="96" height="40" rx="6"/>
+<text x="835.0" y="169" text-anchor="middle">rule 4: &quot;if&quot;</text>
+<rect class="node" x="800.0" y="240" width="70" height="40" rx="6"/>
+<text x="835.0" y="264" text-anchor="middle">str 'if'</text>
+<rect class="node" x="946.5" y="145" width="117" height="40" rx="6"/>
+<text x="1005.0" y="169" text-anchor="middle">rule 5: &quot;while&quot;</text>
+<rect class="node" x="960.5" y="240" width="89" height="40" rx="6"/>
+<text x="1005.0" y="264" text-anchor="middle">str 'while'</text>
+<rect class="node" x="1113.0" y="145" width="124" height="40" rx="6"/>
+<text x="1175.0" y="169" text-anchor="middle">rule 6: ([0-9])+</text>
+<rect class="node" x="1140.0" y="240" width="70" height="40" rx="6"/>
+<text x="1175.0" y="264" text-anchor="middle">+</text>
+<rect class="node" x="1892.0" y="335" width="96" height="40" rx="6"/>
+<text x="1940.0" y="359" text-anchor="middle">[0123456789]</text>
+<rect class="node" x="1240.0" y="145" width="210" height="40" rx="6"/>
+<text x="1345.0" y="169" text-anchor="middle">rule 7: ([a-zA-Z_])([a-zA-Z0-9_])*</text>
+<rect class="node" x="1310.0" y="240" width="70" height="40" rx="6"/>
+<text x="1345.0" y="264" text-anchor="middle">concat</text>
+<rect class="node" x="2005.0" y="335" width="210" height="40" rx="6"/>
+<text x="2110.0" y="359" text-anchor="middle">[ABCDEFGHIJKLMNOPQRSTUVWXYZ_abc...</text>
+<rect class="node" x="2245.0" y="335" width="70" height="40" rx="6"/>
+<text x="2280.0" y="359" text-anchor="middle">*</text>
+<rect class="node" x="1920.0" y="430" width="210" height="40" rx="6"/>
+<text x="2025.0" y="454" text-anchor="middle">[0123456789ABCDEFGHIJKLMNOPQRST...</text>
+<rect class="node" x="1467.0" y="145" width="96" height="40" rx="6"/>
+<text x="1515.0" y="169" text-anchor="middle">rule 8: &quot;==&quot;</text>
+<rect class="node" x="1480.0" y="240" width="70" height="40" rx="6"/>
+<text x="1515.0" y="264" text-anchor="middle">str '=='</text>
+<rect class="node" x="1640.5" y="145" width="89" height="40" rx="6"/>
+<text x="1685.0" y="169" text-anchor="middle">rule 9: &quot;&lt;&quot;</text>
+<rect class="node" x="1650.0" y="240" width="70" height="40" rx="6"/>
+<text x="1685.0" y="264" text-anchor="middle">'&lt;'</text>
+<rect class="node" x="1807.0" y="145" width="96" height="40" rx="6"/>
+<text x="1855.0" y="169" text-anchor="middle">rule 10: &quot;=&quot;</text>
+<rect class="node" x="1820.0" y="240" width="70" height="40" rx="6"/>
+<text x="1855.0" y="264" text-anchor="middle">'='</text>
+<rect class="node" x="1977.0" y="145" width="96" height="40" rx="6"/>
+<text x="2025.0" y="169" text-anchor="middle">rule 11: &quot;+&quot;</text>
+<rect class="node" x="1990.0" y="240" width="70" height="40" rx="6"/>
+<text x="2025.0" y="264" text-anchor="middle">'+'</text>
+<rect class="node" x="2147.0" y="145" width="96" height="40" rx="6"/>
+<text x="2195.0" y="169" text-anchor="middle">rule 12: &quot;-&quot;</text>
+<rect class="node" x="2160.0" y="240" width="70" height="40" rx="6"/>
+<text x="2195.0" y="264" text-anchor="middle">'-'</text>
+<rect class="node" x="2317.0" y="145" width="96" height="40" rx="6"/>
+<text x="2365.0" y="169" text-anchor="middle">rule 13: &quot;*&quot;</text>
+<rect class="node" x="2330.0" y="240" width="70" height="40" rx="6"/>
+<text x="2365.0" y="264" text-anchor="middle">'*'</text>
+<rect class="node" x="2487.0" y="145" width="96" height="40" rx="6"/>
+<text x="2535.0" y="169" text-anchor="middle">rule 14: &quot;/&quot;</text>
+<rect class="node" x="2500.0" y="240" width="70" height="40" rx="6"/>
+<text x="2535.0" y="264" text-anchor="middle">'/'</text>
+<rect class="node" x="2657.0" y="145" width="96" height="40" rx="6"/>
+<text x="2705.0" y="169" text-anchor="middle">rule 15: &quot;(&quot;</text>
+<rect class="node" x="2670.0" y="240" width="70" height="40" rx="6"/>
+<text x="2705.0" y="264" text-anchor="middle">'('</text>
+<rect class="node" x="2827.0" y="145" width="96" height="40" rx="6"/>
+<text x="2875.0" y="169" text-anchor="middle">rule 16: &quot;)&quot;</text>
+<rect class="node" x="2840.0" y="240" width="70" height="40" rx="6"/>
+<text x="2875.0" y="264" text-anchor="middle">')'</text>
+<rect class="node" x="2997.0" y="145" width="96" height="40" rx="6"/>
+<text x="3045.0" y="169" text-anchor="middle">rule 17: &quot;{&quot;</text>
+<rect class="node" x="3010.0" y="240" width="70" height="40" rx="6"/>
+<text x="3045.0" y="264" text-anchor="middle">'{'</text>
+<rect class="node" x="3167.0" y="145" width="96" height="40" rx="6"/>
+<text x="3215.0" y="169" text-anchor="middle">rule 18: &quot;}&quot;</text>
+<rect class="node" x="3180.0" y="240" width="70" height="40" rx="6"/>
+<text x="3215.0" y="264" text-anchor="middle">'}'</text>
+<rect class="node" x="3337.0" y="145" width="96" height="40" rx="6"/>
+<text x="3385.0" y="169" text-anchor="middle">rule 19: &quot;[&quot;</text>
+<rect class="node" x="3350.0" y="240" width="70" height="40" rx="6"/>
+<text x="3385.0" y="264" text-anchor="middle">'['</text>
+<rect class="node" x="3507.0" y="145" width="96" height="40" rx="6"/>
+<text x="3555.0" y="169" text-anchor="middle">rule 20: &quot;]&quot;</text>
+<rect class="node" x="3520.0" y="240" width="70" height="40" rx="6"/>
+<text x="3555.0" y="264" text-anchor="middle">']'</text>
+<rect class="node" x="3677.0" y="145" width="96" height="40" rx="6"/>
+<text x="3725.0" y="169" text-anchor="middle">rule 21: &quot;,&quot;</text>
+<rect class="node" x="3690.0" y="240" width="70" height="40" rx="6"/>
+<text x="3725.0" y="264" text-anchor="middle">','</text>
+<rect class="node" x="3847.0" y="145" width="96" height="40" rx="6"/>
+<text x="3895.0" y="169" text-anchor="middle">rule 22: &quot;;&quot;</text>
+<rect class="node" x="3860.0" y="240" width="70" height="40" rx="6"/>
+<text x="3895.0" y="264" text-anchor="middle">';'</text>
+</svg>

@@ -1,14 +1,4 @@
-﻿"""
-yalex_gen.py - Orquestador principal de YALex
-
-Une todas las etapas del pipeline:
-  .yal -> regex -> NFA -> DFA -> lexer.py
-
-Uso:
-    python yalex_gen.py example.yal -o lexer.py
-"""
-
-import re
+﻿import re
 import sys
 import argparse
 
@@ -21,14 +11,6 @@ from regex_tree      import RegexTreeExporter
 
 
 class YALexEngine:
-    """
-    Orquesta el pipeline completo de YALex:
-      1. Leer y descomponer el archivo .yal
-      2. Construir NFA combinado desde las reglas
-      3. Convertir NFA a DFA (subconjuntos)
-      4. Generar el código Python del lexer
-    """
-
     def __init__(self):
         self.reader    = YALReader()
         self.nfa_build = NFABuilder()

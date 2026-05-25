@@ -1,0 +1,109 @@
+/* Gramatica de demostracion:
+   clases, funciones, llamadas recursivas y listas. */
+
+%token CLASS FUN RETURN IF WHILE ID INT
+%token LBRACE RBRACE LPAREN RPAREN LBRACKET RBRACKET
+%token COMMA SEMI ASSIGN PLUS MINUS STAR SLASH LT EQ
+
+%%
+
+program:
+    decl_list
+;
+
+decl_list:
+    decl_list decl
+    | decl
+;
+
+decl:
+    class_decl
+    | fun_decl
+    | stmt
+;
+
+class_decl:
+    CLASS ID LBRACE member_list RBRACE
+;
+
+member_list:
+    member_list member
+    |
+;
+
+member:
+    fun_decl
+    | stmt
+;
+
+fun_decl:
+    FUN ID LPAREN param_list RPAREN block
+;
+
+param_list:
+    id_list
+    |
+;
+
+id_list:
+    id_list COMMA ID
+    | ID
+;
+
+block:
+    LBRACE stmt_list RBRACE
+;
+
+stmt_list:
+    stmt_list stmt
+    |
+;
+
+stmt:
+    RETURN expr SEMI
+    | IF expr block
+    | WHILE expr block
+    | ID ASSIGN expr SEMI
+    | expr SEMI
+    | block
+;
+
+expr:
+    expr PLUS term
+    | expr MINUS term
+    | expr LT term
+    | expr EQ term
+    | term
+;
+
+term:
+    term STAR factor
+    | term SLASH factor
+    | factor
+;
+
+factor:
+    call
+    | list
+    | LPAREN expr RPAREN
+    | ID
+    | INT
+;
+
+call:
+    ID LPAREN arg_list RPAREN
+;
+
+list:
+    LBRACKET arg_list RBRACKET
+;
+
+arg_list:
+    expr_list
+    |
+;
+
+expr_list:
+    expr_list COMMA expr
+    | expr
+;

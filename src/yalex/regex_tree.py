@@ -1,11 +1,3 @@
-"""
-Exporta los arboles de expresiones regulares usados por YALex.
-
-La salida principal es SVG para poder abrirla directamente en el navegador.
-Tambien se genera un archivo DOT simple para quien prefiera Graphviz.
-"""
-
-
 class RegexTreeExporter:
     def __init__(self):
         self.nodes = []
@@ -13,7 +5,6 @@ class RegexTreeExporter:
         self._counter = 0
 
     def export(self, rule_asts, svg_path, dot_path=None):
-        """Recibe [(regex, ast), ...] y escribe un arbol combinado."""
         self.nodes = []
         self.edges = []
         self._counter = 0

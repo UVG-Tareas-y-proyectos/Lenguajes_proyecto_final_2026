@@ -1,24 +1,11 @@
-﻿"""
-yal_reader.py - Lectura y descomposición de archivos .yal
-"""
-
-import re
+﻿import re
 
 
 class YALReader:
-    """
-    Lee un archivo .yal y lo descompone en sus secciones:
-      - header   : código Python entre { } al inicio
-      - lets     : definiciones 'let nombre = regex'
-      - rules    : bloque 'rule entrypoint = ...'
-      - trailer  : código Python entre { } al final
-    """
-
     def read(self, path: str) -> str:
         return open(path, 'r', encoding='utf-8').read()
 
     def split(self, text: str):
-        """Retorna (header, lets, entrypoint, rules_block, trailer)."""
         header, trailer, lets = "", "", {}
 
         # Header: primer bloque { }
@@ -56,7 +43,6 @@ class YALReader:
         return header, lets, entrypoint, rules_block, trailer
 
     def remove_comments(self, s: str) -> str:
-        """Elimina comentarios YALex delimitados por (* y *)."""
         out = []
         in_dquote = in_squote = in_class = False
         brace_depth = 0
@@ -87,7 +73,6 @@ class YALReader:
         return ''.join(out)
 
     def split_alternatives(self, rules_block: str) -> list:
-        """Separa el bloque de reglas en pares (regex, acción)."""
         alternatives = []
         i, n = 0, len(rules_block)
         while i < n:

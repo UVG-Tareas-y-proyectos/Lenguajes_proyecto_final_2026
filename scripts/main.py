@@ -14,13 +14,13 @@ for path in (SRC, SRC / "yapar", SRC / "yalex", SRC / "shared", SRC / "bridge"):
     if value not in sys.path:
         sys.path.insert(0, value)
 
-from yapar.yapar_parser import YAParParser
-from yapar.first_follow import compute_first, compute_follow
-from yapar.lr0_automaton import LR0Automaton
-from yapar.slr1_table import SLRTable
-from yapar.lalr_table import LALRTable
-from yapar.ll1_table import LL1Table
-from yalex.yalex_gen import YALexEngine
+from src.yapar.yapar_parser import YAParParser
+from src.yapar.first_follow import compute_first, compute_follow
+from src.yapar.lr0_automaton import LR0Automaton
+from src.yapar.slr1_table import SLRTable
+from src.yapar.lalr_table import LALRTable
+from src.yapar.ll1_table import LL1Table
+from src.yalex.yalex_gen import YALexEngine
 
 
 LINE = "-" * 60

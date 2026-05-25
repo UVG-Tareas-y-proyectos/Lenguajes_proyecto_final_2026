@@ -1,18 +1,10 @@
-﻿"""
-nfa.py - Autómata Finito No Determinista (NFA)
-
-Implementa la construcción de Thompson:
-  AST de regex -> NFA con epsilon-transiciones
-"""
-
-from collections import defaultdict
+﻿from collections import defaultdict
 from regex_parser import RegexParser
 
 DEFAULT_ALPHABET = {chr(c) for c in range(32, 127)} | {'\n', '\t', '\r'}
 
 
 class NFAState:
-    """Estado del NFA. Cada estado tiene un id único."""
     _counter = 0
 
     def __init__(self):
@@ -30,19 +22,12 @@ class NFAState:
 
 
 class NFA:
-    """NFA con un único estado inicial y uno de aceptación."""
-
     def __init__(self, start: NFAState, accept: NFAState):
         self.start  = start
         self.accept = accept
 
 
 class NFABuilder:
-    """
-    Construcción de Thompson: convierte un AST de regex en NFA.
-    Cada operación crea exactamente 2 estados nuevos.
-    """
-
     def build(self, ast) -> NFA:
         t = ast[0]
 
@@ -140,12 +125,6 @@ class NFABuilder:
         return None
 
     def build_combined(self, alternatives: list, lets: dict = None):
-        """
-        Combina múltiples reglas en un único NFA.
-        El orden determina prioridad (primera regla que coincide gana).
-        Retorna (nfa_start, accept_map) donde accept_map mapea
-        estado de aceptación -> índice de la regla.
-        """
         NFAState.reset()
         start      = NFAState()
         accept_map = {}

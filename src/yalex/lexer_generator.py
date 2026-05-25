@@ -22,7 +22,7 @@ class LexerGenerator:
             "    if str(candidate) not in sys.path:",
             "        sys.path.insert(0, str(candidate))",
             "",
-            "from tok import Token, EOF_TOKEN",
+            "from src.shared.tok import Token, EOF_TOKEN",
             "",
         ]
         if header:
