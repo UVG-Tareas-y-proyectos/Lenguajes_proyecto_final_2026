@@ -1,0 +1,159 @@
+/* Gramatica LALR(1) del lenguaje Nova.
+   Lenguaje imperativo tipado: int, bool, string, void;
+   funciones con recursion, if/else, while, print.
+   La precedencia de operadores se codifica por estratificacion:
+   or < and < igualdad < relacional < aditivo < multiplicativo < unario. */
+
+%token TINT TBOOL TSTRING TVOID IF ELSE WHILE RETURN PRINT TRUE FALSE
+%token NUM ID STR
+%token EQ NE LE GE LT GT AND OR NOT ASSIGN
+%token PLUS MINUS STAR SLASH MOD
+%token LPAREN RPAREN LBRACE RBRACE COMMA SEMI
+
+%%
+
+program:
+    decl_list
+;
+
+decl_list:
+    decl_list decl
+    | decl
+;
+
+decl:
+    fun_decl
+    | var_decl
+;
+
+type:
+    TINT
+    | TBOOL
+    | TSTRING
+;
+
+var_decl:
+    type ID SEMI
+    | type ID ASSIGN expr SEMI
+;
+
+fun_decl:
+    type ID LPAREN params RPAREN block
+    | TVOID ID LPAREN params RPAREN block
+;
+
+params:
+    param_list
+    |
+;
+
+param_list:
+    param_list COMMA param
+    | param
+;
+
+param:
+    type ID
+;
+
+block:
+    LBRACE stmt_list RBRACE
+;
+
+stmt_list:
+    stmt_list stmt
+    |
+;
+
+stmt:
+    var_decl
+    | ID ASSIGN expr SEMI
+    | if_stmt
+    | while_stmt
+    | RETURN expr SEMI
+    | RETURN SEMI
+    | PRINT LPAREN expr RPAREN SEMI
+    | expr SEMI
+    | block
+;
+
+if_stmt:
+    IF LPAREN expr RPAREN block
+    | IF LPAREN expr RPAREN block ELSE block
+    | IF LPAREN expr RPAREN block ELSE if_stmt
+;
+
+while_stmt:
+    WHILE LPAREN expr RPAREN block
+;
+
+expr:
+    or_expr
+;
+
+or_expr:
+    or_expr OR and_expr
+    | and_expr
+;
+
+and_expr:
+    and_expr AND eq_expr
+    | eq_expr
+;
+
+eq_expr:
+    eq_expr EQ rel_expr
+    | eq_expr NE rel_expr
+    | rel_expr
+;
+
+rel_expr:
+    rel_expr LT add_expr
+    | rel_expr LE add_expr
+    | rel_expr GT add_expr
+    | rel_expr GE add_expr
+    | add_expr
+;
+
+add_expr:
+    add_expr PLUS mul_expr
+    | add_expr MINUS mul_expr
+    | mul_expr
+;
+
+mul_expr:
+    mul_expr STAR unary
+    | mul_expr SLASH unary
+    | mul_expr MOD unary
+    | unary
+;
+
+unary:
+    NOT unary
+    | MINUS unary
+    | primary
+;
+
+primary:
+    LPAREN expr RPAREN
+    | call
+    | ID
+    | NUM
+    | STR
+    | TRUE
+    | FALSE
+;
+
+call:
+    ID LPAREN args RPAREN
+;
+
+args:
+    arg_list
+    |
+;
+
+arg_list:
+    arg_list COMMA expr
+    | expr
+;

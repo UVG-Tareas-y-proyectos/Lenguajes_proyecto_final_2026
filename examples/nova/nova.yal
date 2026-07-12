@@ -1,0 +1,50 @@
+(* Especificacion lexica del lenguaje Nova.
+   Procesada por YALex: regex -> AST -> NFA (Thompson) -> DFA (subconjuntos)
+   -> DFA minimizado -> lexer Python. *)
+
+{
+from tok import Token
+}
+
+let DIGIT  = [0-9]
+let LETTER = [a-zA-Z_]
+let ALNUM  = [a-zA-Z0-9_]
+
+rule gettoken =
+  [ \t\r\n]+          { return None }
+| "//"[^\n]*          { return None }
+| "int"               { return Token('TINT', lxm, line, col) }
+| "bool"              { return Token('TBOOL', lxm, line, col) }
+| "string"            { return Token('TSTRING', lxm, line, col) }
+| "void"              { return Token('TVOID', lxm, line, col) }
+| "if"                { return Token('IF', lxm, line, col) }
+| "else"              { return Token('ELSE', lxm, line, col) }
+| "while"             { return Token('WHILE', lxm, line, col) }
+| "return"            { return Token('RETURN', lxm, line, col) }
+| "print"             { return Token('PRINT', lxm, line, col) }
+| "true"              { return Token('TRUE', lxm, line, col) }
+| "false"             { return Token('FALSE', lxm, line, col) }
+| {DIGIT}+            { return Token('NUM', lxm, line, col) }
+| {LETTER}{ALNUM}*    { return Token('ID', lxm, line, col) }
+| '"'[^"\n]*'"'       { return Token('STR', lxm, line, col) }
+| "=="                { return Token('EQ', lxm, line, col) }
+| "!="                { return Token('NE', lxm, line, col) }
+| "<="                { return Token('LE', lxm, line, col) }
+| ">="                { return Token('GE', lxm, line, col) }
+| "&&"                { return Token('AND', lxm, line, col) }
+| "||"                { return Token('OR', lxm, line, col) }
+| "<"                 { return Token('LT', lxm, line, col) }
+| ">"                 { return Token('GT', lxm, line, col) }
+| "!"                 { return Token('NOT', lxm, line, col) }
+| "="                 { return Token('ASSIGN', lxm, line, col) }
+| "+"                 { return Token('PLUS', lxm, line, col) }
+| "-"                 { return Token('MINUS', lxm, line, col) }
+| "*"                 { return Token('STAR', lxm, line, col) }
+| "/"                 { return Token('SLASH', lxm, line, col) }
+| "%"                 { return Token('MOD', lxm, line, col) }
+| "("                 { return Token('LPAREN', lxm, line, col) }
+| ")"                 { return Token('RPAREN', lxm, line, col) }
+| "{"                 { return Token('LBRACE', lxm, line, col) }
+| "}"                 { return Token('RBRACE', lxm, line, col) }
+| ","                 { return Token('COMMA', lxm, line, col) }
+| ";"                 { return Token('SEMI', lxm, line, col) }

@@ -1,0 +1,26 @@
+// Programa pensado para mostrar el optimizador de TAC:
+// plegado y propagacion de constantes, simplificacion algebraica,
+// eliminacion de codigo muerto e inalcanzable.
+int area(int base, int altura) {
+    return base * altura / 2;
+}
+
+void main() {
+    int x = 2 + 3 * 4;        // plegado de constantes -> 14
+    int y = x * 1 + 0;        // simplificacion algebraica -> x
+    int muerto = 999;         // asignacion muerta: nunca se usa
+    muerto = 1234;            // tambien muerta
+
+    if (true) {
+        print("rama siempre tomada");
+    } else {
+        print("codigo inalcanzable");
+    }
+
+    while (false) {
+        print("bucle que nunca ejecuta");
+    }
+
+    print(x + y);             // 14 + 14 = 28, propagado como constante
+    print(area(10, 4));
+}

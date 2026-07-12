@@ -1,16 +1,42 @@
-﻿import re
+﻿"""
+yalex_gen.py - Orquestador principal de YALex
+
+Une todas las etapas del pipeline:
+  .yal -> regex -> NFA -> DFA -> lexer.py
+
+Uso:
+    python yalex_gen.py example.yal -o lexer.py
+"""
+
+import re
 import sys
 import argparse
 
-from yal_reader      import YALReader
-from nfa             import NFABuilder
-from dfa             import DFABuilder
-from lexer_generator import LexerGenerator
-from regex_parser    import RegexParser
-from regex_tree      import RegexTreeExporter
+try:
+    from .yal_reader import YALReader
+    from .nfa import NFABuilder
+    from .dfa import DFABuilder
+    from .lexer_generator import LexerGenerator
+    from .regex_parser import RegexParser
+    from .regex_tree import RegexTreeExporter
+except ImportError:
+    from yal_reader import YALReader
+    from nfa import NFABuilder
+    from dfa import DFABuilder
+    from lexer_generator import LexerGenerator
+    from regex_parser import RegexParser
+    from regex_tree import RegexTreeExporter
 
 
 class YALexEngine:
+    """
+    Orquesta el pipeline completo de YALex:
+      1. Leer y descomponer el archivo .yal
+      2. Construir NFA combinado desde las reglas
+      3. Convertir NFA a DFA (subconjuntos)
+      4. Generar el código Python del lexer
+    """
+
     def __init__(self):
         self.reader    = YALReader()
         self.nfa_build = NFABuilder()

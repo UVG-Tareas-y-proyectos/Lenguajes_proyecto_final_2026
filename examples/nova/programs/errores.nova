@@ -1,0 +1,26 @@
+// Programa con errores semanticos a proposito:
+// el compilador debe reportarlos todos con linea y columna.
+int cuadrado(int x) {
+    return x * x;
+}
+
+int sinRetorno(int n) {
+    if (n > 0) {
+        return n;
+    }
+    // error: no todos los caminos retornan un valor
+}
+
+void main() {
+    int a = 5;
+    int a = 7;            // error: redeclaracion en el mismo ambito
+    a = "texto";          // error: no se puede asignar string a int
+    b = 10;               // error: variable no declarada
+    bool c = 3 + true;    // error: int + bool
+    int d = cuadrado(2, 3);   // error: aridad incorrecta
+    int e = inexistente(1);   // error: funcion no declarada
+    if (a + 1) {              // error: la condicion debe ser bool
+        print(a);
+    }
+    print(d + e);
+}

@@ -16,3 +16,7 @@ _generated_lexer.py
 
 .DS_Store
 Thumbs.db
+
+# cache del compilador Nova (regenerable)
+generated/nova_table.pkl
+generated/nova_lexer.hash

@@ -1,4 +1,12 @@
-﻿try:
+﻿"""
+slr1_table.py - Construcción de tablas SLR(1) y LALR
+
+La tabla tiene dos secciones:
+  - ACTION[state, terminal]  -> shift s | reduce r | accept | error
+  - GOTO[state, non_terminal] -> state_number
+"""
+
+try:
     from .grammar import Grammar, LRItem
     from .lr0_automaton import LR0Automaton
     from .first_follow import compute_first, compute_follow
@@ -22,6 +30,10 @@ class SLRTable:
         self.goto_table = {}    # dict[(state, non_terminal)] -> state
 
     def build_slr(self, automaton: LR0Automaton, first: dict, follow: dict):
+        """
+        Construye la tabla SLR(1).
+        SLR usa FOLLOW(A) para decidir cuándo reducir.
+        """
         self.action = {}
         self.goto_table = {}
         self.conflicts = []
@@ -60,6 +72,7 @@ class SLRTable:
                                              (self.REDUCE, prod_idx))
 
     def build_lalr(self, first: dict, follow: dict):
+        """Construye la tabla LALR(1) usando la implementación LR(1) fusionada."""
         try:
             from .lalr_table import LALRTable
         except ImportError:
@@ -74,6 +87,7 @@ class SLRTable:
         return self
 
     def _set_action(self, state, terminal, action):
+        """Asigna acción a la tabla. Detecta conflictos."""
         key = (state, terminal)
         if key in self.action:
             existing = self.action[key]
@@ -107,6 +121,11 @@ class SLRTable:
         return self.goto_table.get((state, non_terminal), None)
 
     def parse(self, tokens: list):
+        """
+        Ejecuta el algoritmo de parsing shift-reduce.
+        tokens: lista de terminales (strings), debe terminar con '$'
+        Retorna: list de pasos (stack, input, action)
+        """
         if tokens[-1] != '$':
             tokens = tokens + ['$']
 
@@ -158,6 +177,7 @@ class SLRTable:
                 return steps, False
 
     def print_table(self):
+        """Imprime la tabla ACTION/GOTO."""
         terminals = sorted(self.grammar.terminals | {'$'})
         non_terms = sorted(self.grammar.non_terminals - {self.grammar.augmented_start or ''})
         n_states = len(set(s for s, _ in self.action) | set(s for s, _ in self.goto_table))

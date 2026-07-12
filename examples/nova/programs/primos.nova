@@ -1,0 +1,36 @@
+// Numeros primos y maximo comun divisor.
+bool esPrimo(int n) {
+    if (n < 2) {
+        return false;
+    }
+    int d = 2;
+    while (d * d <= n) {
+        if (n % d == 0) {
+            return false;
+        }
+        d = d + 1;
+    }
+    return true;
+}
+
+int mcd(int a, int b) {
+    while (b != 0) {
+        int t = b;
+        b = a % b;
+        a = t;
+    }
+    return a;
+}
+
+void main() {
+    print("Primos menores que 50:");
+    int n = 2;
+    while (n < 50) {
+        if (esPrimo(n)) {
+            print(n);
+        }
+        n = n + 1;
+    }
+    print("mcd(462, 1071):");
+    print(mcd(462, 1071));
+}

@@ -1,4 +1,12 @@
-﻿try:
+﻿"""
+ll1_table.py - Construcción de tabla LL(1) y parser predictivo
+
+La tabla M[A, a] indica qué producción usar cuando:
+  - A es el no terminal en la cima de la pila
+  - a es el siguiente token de entrada
+"""
+
+try:
     from .grammar import Grammar
     from .first_follow import compute_first, compute_follow, compute_first_of_string
 except ImportError:
@@ -15,6 +23,14 @@ class LL1Table:
         self.follow = {}
 
     def build(self, first: dict, follow: dict):
+        """
+        Construye la tabla LL(1).
+        
+        Regla: Para cada producción A -> α:
+          1. Para cada terminal a ∈ FIRST(α): M[A, a] = A -> α
+          2. Si ε ∈ FIRST(α): para cada b ∈ FOLLOW(A): M[A, b] = A -> α
+          3. Si ε ∈ FIRST(α) y $ ∈ FOLLOW(A): M[A, $] = A -> α
+        """
         self.first = first
         self.follow = follow
         self.table = {}
@@ -51,12 +67,19 @@ class LL1Table:
             self.table[key] = prod
 
     def get(self, non_terminal, terminal):
+        """Retorna la producción para M[A, a], o None si no existe."""
         return self.table.get((non_terminal, terminal), None)
 
     def is_ll1(self):
+        """Una gramática es LL(1) si no tiene conflictos en su tabla."""
         return len(self.conflicts) == 0
 
     def parse(self, tokens: list):
+        """
+        Ejecuta el parser predictivo no recursivo (basado en pila).
+        tokens: lista de terminales, debe terminar con '$'
+        Retorna: (pasos, aceptado)
+        """
         if tokens[-1] != '$':
             tokens = tokens + ['$']
 
@@ -125,6 +148,7 @@ class LL1Table:
         return steps, False
 
     def print_table(self):
+        """Imprime la tabla LL(1)."""
         terminals = sorted(self.grammar.terminals | {'$'})
         non_terms = sorted(nt for nt in self.grammar.non_terminals
                            if nt != self.grammar.augmented_start)
@@ -160,6 +184,7 @@ class LL1Table:
             print("\nGramatica es LL(1)")
 
     def print_parse_steps(self, steps, accepted):
+        """Imprime la traza del parsing paso a paso."""
         print(f"\n{'Pila':30} {'Entrada':25} {'Acción':30}")
         print('-' * 90)
         for step in steps:

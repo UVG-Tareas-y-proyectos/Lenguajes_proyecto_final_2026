@@ -1,0 +1,71 @@
+{
+from tok import Token
+}
+
+let DIGIT  = [0-9]
+let LETTER = [a-zA-Z_]
+let ALNUM  = [a-zA-Z0-9_]
+
+rule gettoken =
+  [ \t\n]+              { return None }
+| "#" [^\n]*            { return None }
+| "class"               { return Token('CLASS', lxm, line, col) }
+| "def"                 { return Token('DEF', lxm, line, col) }
+| "return"              { return Token('RETURN', lxm, line, col) }
+| "if"                  { return Token('IF', lxm, line, col) }
+| "elif"                { return Token('ELIF', lxm, line, col) }
+| "else"                { return Token('ELSE', lxm, line, col) }
+| "for"                 { return Token('FOR', lxm, line, col) }
+| "while"               { return Token('WHILE', lxm, line, col) }
+| "try"                 { return Token('TRY', lxm, line, col) }
+| "except"              { return Token('EXCEPT', lxm, line, col) }
+| "from"                { return Token('FROM', lxm, line, col) }
+| "import"              { return Token('IMPORT', lxm, line, col) }
+| "as"                  { return Token('AS', lxm, line, col) }
+| "in"                  { return Token('IN', lxm, line, col) }
+| "is"                  { return Token('IS', lxm, line, col) }
+| "not"                 { return Token('NOT', lxm, line, col) }
+| "and"                 { return Token('AND', lxm, line, col) }
+| "or"                  { return Token('OR', lxm, line, col) }
+| "None"                { return Token('NONE', lxm, line, col) }
+| "True"                { return Token('TRUE', lxm, line, col) }
+| "False"               { return Token('FALSE', lxm, line, col) }
+| "pass"                { return Token('PASS', lxm, line, col) }
+| "break"               { return Token('BREAK', lxm, line, col) }
+| "continue"            { return Token('CONTINUE', lxm, line, col) }
+| "->"                  { return Token('ARROW', lxm, line, col) }
+| "=="                  { return Token('EQ', lxm, line, col) }
+| "!="                  { return Token('NE', lxm, line, col) }
+| "<="                  { return Token('LE', lxm, line, col) }
+| ">="                  { return Token('GE', lxm, line, col) }
+| "//="                 { return Token('AUGASSIGN', lxm, line, col) }
+| "+="                  { return Token('AUGASSIGN', lxm, line, col) }
+| "-="                  { return Token('AUGASSIGN', lxm, line, col) }
+| "*="                  { return Token('AUGASSIGN', lxm, line, col) }
+| "/="                  { return Token('AUGASSIGN', lxm, line, col) }
+| "%="                  { return Token('AUGASSIGN', lxm, line, col) }
+| "**"                  { return Token('OP', lxm, line, col) }
+| "//"                  { return Token('OP', lxm, line, col) }
+| '"' [^"\n]* '"'       { return Token('STRING', lxm, line, col) }
+| "'" [^'\n]* "'"       { return Token('STRING', lxm, line, col) }
+| {DIGIT}+              { return Token('INT', lxm, line, col) }
+| {LETTER}{ALNUM}*      { return Token('ID', lxm, line, col) }
+| "="                   { return Token('ASSIGN', lxm, line, col) }
+| "<"                   { return Token('LT', lxm, line, col) }
+| ">"                   { return Token('GT', lxm, line, col) }
+| "+"                   { return Token('OP', lxm, line, col) }
+| "-"                   { return Token('OP', lxm, line, col) }
+| "*"                   { return Token('OP', lxm, line, col) }
+| "/"                   { return Token('OP', lxm, line, col) }
+| "%"                   { return Token('OP', lxm, line, col) }
+| "."                   { return Token('DOT', lxm, line, col) }
+| ","                   { return Token('COMMA', lxm, line, col) }
+| ":"                   { return Token('COLON', lxm, line, col) }
+| ";"                   { return Token('SEMI', lxm, line, col) }
+| "@"                   { return Token('AT', lxm, line, col) }
+| "("                   { return Token('LPAREN', lxm, line, col) }
+| ")"                   { return Token('RPAREN', lxm, line, col) }
+| "["                   { return Token('LBRACKET', lxm, line, col) }
+| "]"                   { return Token('RBRACKET', lxm, line, col) }
+| "{"                   { return Token('LBRACE', lxm, line, col) }
+| "}"                   { return Token('RBRACE', lxm, line, col) }

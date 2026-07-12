@@ -1,8 +1,14 @@
+"""
+token.py - Estructura de datos para tokens
+Compartida entre YALex y YAPar
+"""
+
 from dataclasses import dataclass
 
 
 @dataclass
 class Token:
+    """Representa un token producido por el analizador léxico."""
     type: str       # Tipo del token: 'ID', 'INT', 'SUMA', etc.
     value: str      # Valor (lexema): 'suma', '42', '+', etc.
     line: int = 0   # Línea en el archivo fuente

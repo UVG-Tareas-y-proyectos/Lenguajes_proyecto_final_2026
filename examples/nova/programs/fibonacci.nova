@@ -1,0 +1,31 @@
+// Fibonacci: recursion y version iterativa.
+int fib(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+int fibIter(int n) {
+    int a = 0;
+    int b = 1;
+    int i = 0;
+    while (i < n) {
+        int t = a + b;
+        a = b;
+        b = t;
+        i = i + 1;
+    }
+    return a;
+}
+
+void main() {
+    print("Fibonacci recursivo (0..10):");
+    int i = 0;
+    while (i <= 10) {
+        print(fib(i));
+        i = i + 1;
+    }
+    print("fib(25) iterativo:");
+    print(fibIter(25));
+}

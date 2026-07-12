@@ -1,0 +1,27 @@
+// Cadenas, booleanos y else-if encadenado.
+string saludo(string nombre) {
+    return "Hola, " + nombre + "!";
+}
+
+string clasificar(int nota) {
+    if (nota >= 90) {
+        return "sobresaliente";
+    } else if (nota >= 60) {
+        return "aprobado";
+    } else {
+        return "reprobado";
+    }
+}
+
+void main() {
+    print(saludo("UVG"));
+
+    bool aprobado = true && !(3 > 5);
+    if (aprobado || false) {
+        print("logica booleana: ok");
+    }
+
+    print("nota 95: " + clasificar(95));
+    print("nota 70: " + clasificar(70));
+    print("nota 40: " + clasificar(40));
+}

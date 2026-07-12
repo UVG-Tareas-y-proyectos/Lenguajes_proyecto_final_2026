@@ -1,0 +1,269 @@
+/* Gramatica dinamica para lineas Python-like.
+   No implementa Python completo; acepta la forma comun de clases, funciones,
+   imports, decoradores, bloques y expresiones usadas en src/yalex y src/yapar. */
+
+%token CLASS DEF RETURN IF ELIF ELSE FOR WHILE TRY EXCEPT FROM IMPORT AS
+%token IN IS NOT AND OR NONE TRUE FALSE PASS BREAK CONTINUE
+%token ID INT STRING
+%token LPAREN RPAREN LBRACKET RBRACKET LBRACE RBRACE
+%token DOT COMMA COLON SEMI AT ARROW
+%token ASSIGN AUGASSIGN EQ NE LT GT LE GE OP
+
+%%
+
+program:
+    statement
+;
+
+statement:
+    class_decl
+    | def_decl
+    | import_stmt
+    | control_stmt
+    | except_stmt
+    | decorator
+    | simple_stmt
+;
+
+class_decl:
+    CLASS dotted inherit_opt COLON
+;
+
+inherit_opt:
+    LPAREN payload_opt RPAREN
+    |
+;
+
+def_decl:
+    DEF ID LPAREN param_opt RPAREN return_opt COLON
+;
+
+return_opt:
+    ARROW type_payload
+    |
+;
+
+import_stmt:
+    IMPORT payload
+    | FROM payload IMPORT payload
+;
+
+control_stmt:
+    TRY COLON
+    | ELSE COLON
+    | IF condition COLON
+    | ELIF condition COLON
+    | WHILE condition COLON
+    | FOR target IN condition COLON
+;
+
+except_stmt:
+    EXCEPT payload_opt COLON
+;
+
+decorator:
+    AT payload
+;
+
+simple_stmt:
+    RETURN payload_opt
+    | PASS
+    | BREAK
+    | CONTINUE
+    | payload
+;
+
+target:
+    target target_atom
+    | target_atom
+;
+
+target_atom:
+    ID
+    | DOT
+    | COMMA
+    | LPAREN
+    | RPAREN
+    | LBRACKET
+    | RBRACKET
+;
+
+payload_opt:
+    payload
+    |
+;
+
+payload:
+    payload atom
+    | atom
+;
+
+param_opt:
+    param_payload
+    |
+;
+
+param_payload:
+    param_payload param_atom
+    | param_atom
+;
+
+type_payload:
+    type_payload type_atom
+    | type_atom
+;
+
+condition:
+    condition condition_atom
+    | condition_atom
+;
+
+dotted:
+    dotted DOT ID
+    | ID
+;
+
+atom:
+    ID
+    | INT
+    | STRING
+    | NONE
+    | TRUE
+    | FALSE
+    | AS
+    | IN
+    | IS
+    | NOT
+    | AND
+    | OR
+    | IF
+    | ELSE
+    | DOT
+    | COMMA
+    | COLON
+    | SEMI
+    | ARROW
+    | ASSIGN
+    | AUGASSIGN
+    | EQ
+    | NE
+    | LT
+    | GT
+    | LE
+    | GE
+    | OP
+    | LPAREN
+    | RPAREN
+    | LBRACKET
+    | RBRACKET
+    | LBRACE
+    | RBRACE
+;
+
+param_atom:
+    ID
+    | INT
+    | STRING
+    | NONE
+    | TRUE
+    | FALSE
+    | AS
+    | IN
+    | IS
+    | NOT
+    | AND
+    | OR
+    | IF
+    | ELSE
+    | DOT
+    | COMMA
+    | COLON
+    | SEMI
+    | ARROW
+    | ASSIGN
+    | AUGASSIGN
+    | EQ
+    | NE
+    | LT
+    | GT
+    | LE
+    | GE
+    | OP
+    | LPAREN
+    | LBRACKET
+    | RBRACKET
+    | LBRACE
+    | RBRACE
+;
+
+type_atom:
+    ID
+    | INT
+    | STRING
+    | NONE
+    | TRUE
+    | FALSE
+    | AS
+    | IN
+    | IS
+    | NOT
+    | AND
+    | OR
+    | IF
+    | ELSE
+    | DOT
+    | COMMA
+    | SEMI
+    | ARROW
+    | ASSIGN
+    | AUGASSIGN
+    | EQ
+    | NE
+    | LT
+    | GT
+    | LE
+    | GE
+    | OP
+    | LPAREN
+    | RPAREN
+    | LBRACKET
+    | RBRACKET
+    | LBRACE
+    | RBRACE
+;
+
+condition_atom:
+    ID
+    | INT
+    | STRING
+    | NONE
+    | TRUE
+    | FALSE
+    | AS
+    | IN
+    | IS
+    | NOT
+    | AND
+    | OR
+    | IF
+    | ELSE
+    | DOT
+    | COMMA
+    | SEMI
+    | ARROW
+    | ASSIGN
+    | AUGASSIGN
+    | EQ
+    | NE
+    | LT
+    | GT
+    | LE
+    | GE
+    | OP
+    | LPAREN
+    | RPAREN
+    | LBRACKET
+    | RBRACKET
+    | LBRACE
+    | RBRACE
+;

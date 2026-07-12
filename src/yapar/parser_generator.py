@@ -1,4 +1,11 @@
-﻿from pathlib import Path
+﻿"""
+Genera un parser Python independiente a partir de una gramatica YAPar.
+
+El archivo generado contiene las tablas de parseo y usa el lexer Python generado
+desde el archivo YALex indicado por la CLI.
+"""
+
+from pathlib import Path
 
 
 class ParserGenerator:

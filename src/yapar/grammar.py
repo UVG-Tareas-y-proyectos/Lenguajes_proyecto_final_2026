@@ -1,4 +1,9 @@
-﻿class Production:
+﻿"""
+grammar.py - Estructuras de datos para gramáticas libres de contexto
+"""
+
+class Production:
+    """Representa una producción A -> alpha"""
     def __init__(self, head, body):
         self.head = head          # str: lado izquierdo (no terminal)
         self.body = body          # list[str]: lado derecho (terminales y no terminales)
@@ -16,6 +21,7 @@
 
 
 class Grammar:
+    """Gramática libre de contexto G = (V, T, P, S)"""
     def __init__(self):
         self.terminals = set()          # Terminales (tokens)
         self.non_terminals = set()      # No terminales
@@ -25,6 +31,7 @@ class Grammar:
         self.augmented_start = None     # S' para gramática aumentada
 
     def add_production(self, head, body):
+        """Agrega una producción. body es list[str]."""
         p = Production(head, body)
         self.productions.append(p)
         self.non_terminals.add(head)
@@ -36,17 +43,26 @@ class Grammar:
         return p
 
     def get_productions_for(self, non_terminal):
+        """Retorna todas las producciones de un no terminal dado."""
         return [p for p in self.productions if p.head == non_terminal]
 
     def augment(self):
+        """
+        Crea gramática aumentada agregando S' -> S
+        Necesario para construcción del autómata LR(0)
+        """
         if self.augmented_start:
             return  # Ya fue aumentada
-        self.augmented_start = self.start_symbol + "'"
+        if not self.start_symbol:
+            raise ValueError("No se puede aumentar una gramatica sin simbolo inicial")
+
+        augmented = self.start_symbol + "'"
+        while augmented in self.non_terminals:
+            augmented += "'"
+        self.augmented_start = augmented
         aug_prod = Production(self.augmented_start, [self.start_symbol])
         self.productions.insert(0, aug_prod)
         self.non_terminals.add(self.augmented_start)
-        old_start = self.start_symbol
-        self.start_symbol = self.augmented_start
         return aug_prod
 
     def __repr__(self):
@@ -60,6 +76,10 @@ class Grammar:
 
 
 class LRItem:
+    """
+    Item LR(0): A -> α • β
+    El punto (•) se representa como índice `dot_pos`
+    """
     def __init__(self, production, dot_pos=0, lookahead=None):
         self.production = production    # Production
         self.dot_pos = dot_pos          # int: posición del punto
@@ -67,6 +87,7 @@ class LRItem:
 
     @property
     def dot_symbol(self):
+        """Símbolo inmediatamente después del punto. None si el punto está al final."""
         if self.dot_pos < len(self.production.body):
             sym = self.production.body[self.dot_pos]
             return None if sym == 'ε' else sym
@@ -74,12 +95,12 @@ class LRItem:
 
     @property
     def is_complete(self):
+        """True si el punto está al final (item kernel completo)."""
         return self.dot_pos >= len(self.production.body) or \
                (len(self.production.body) == 1 and self.production.body[0] == 'ε')
 
     def advance(self):
-        return LRItem(self.production, self.dot_pos + 1, 
-                      frozenset(self.lookahead) if self.lookahead else None)
+        """Retorna nuevo item con el punto avanzado una posición."""
         return LRItem(self.production, self.dot_pos + 1, 
                       frozenset(self.lookahead) if self.lookahead else None)
 

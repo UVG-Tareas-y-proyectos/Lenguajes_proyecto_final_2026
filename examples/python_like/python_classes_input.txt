@@ -1,0 +1,25 @@
+from collections import deque
+from .nfa import NFAState
+class DFABuilder:
+def epsilon_closure(self, states: set) -> frozenset:
+stack  = list(states)
+result = set(states)
+while stack:
+st = stack.pop()
+for nx in st.eps:
+if nx not in result:
+result.add(nx)
+return frozenset(result)
+if isinstance(key, tuple) and key[0] == 'class':
+return not in_set if key[1] else in_set
+class RegexTreeExporter:
+def export(self, rule_asts, svg_path, dot_path=None):
+root = self._new_node("YALex rules")
+for idx, (regex, ast) in enumerate(rule_asts):
+self.edges.append((root, rule_node))
+class Production:
+def __init__(self, head, body):
+self.head = head
+@property
+def dot_symbol(self):
+return None if sym == 'epsilon' else sym

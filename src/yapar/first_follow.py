@@ -1,10 +1,29 @@
-﻿try:
+﻿"""
+first_follow.py - Cálculo de conjuntos FIRST y FOLLOW
+
+Basado en la teoría vista en clase (7/04/2026):
+  - FIRST(X): terminales con los que puede comenzar X
+  - FOLLOW(A): terminales que pueden seguir a A en alguna forma sentencial
+"""
+
+try:
     from .grammar import Grammar
 except ImportError:
     from grammar import Grammar
 
 
 def compute_first(grammar: Grammar) -> dict:
+    """
+    Calcula FIRST(X) para todos los símbolos de la gramática.
+    
+    Reglas:
+      1. Si X es terminal: FIRST(X) = {X}
+      2. Si X -> ε existe: ε ∈ FIRST(X)
+      3. Si X -> Y1 Y2 ... Yk:
+           - Todo FIRST(Y1) sin {ε} ∈ FIRST(X)
+           - Si epsilon en FIRST(Y1), también FIRST(Y2) sin epsilon en FIRST(X)
+           - ... y así sucesivamente
+    """
     first = {}
 
     # Inicializar: FIRST de terminales es el mismo terminal
@@ -40,6 +59,10 @@ def compute_first(grammar: Grammar) -> dict:
 
 
 def _first_of_sequence(sequence, first_sets) -> set:
+    """
+    Calcula FIRST de una secuencia de símbolos.
+    Usado internamente para cuerpos de producciones.
+    """
     result = set()
     all_derive_epsilon = True
 
@@ -65,6 +88,15 @@ def _first_of_sequence(sequence, first_sets) -> set:
 
 
 def compute_follow(grammar: Grammar, first: dict) -> dict:
+    """
+    Calcula FOLLOW(A) para todos los no terminales.
+    
+    Reglas:
+      1. $ ∈ FOLLOW(S) donde S es el símbolo inicial
+      2. Si A -> αBβ: FIRST(β) sin {ε} ⊆ FOLLOW(B)
+      3. Si A -> αBβ y epsilon en FIRST(β): FOLLOW(A) en FOLLOW(B)
+      4. Si A -> αB: FOLLOW(A) en FOLLOW(B)
+    """
     follow = {nt: set() for nt in grammar.non_terminals}
 
     # Regla 1: $ en FOLLOW del símbolo inicial
@@ -109,6 +141,10 @@ def compute_follow(grammar: Grammar, first: dict) -> dict:
 
 
 def compute_first_of_string(symbols: list, first: dict) -> set:
+    """
+    Utilidad pública: FIRST de una lista de símbolos.
+    Útil para construir tablas LL(1) y LALR.
+    """
     return _first_of_sequence(symbols, first)
 
 

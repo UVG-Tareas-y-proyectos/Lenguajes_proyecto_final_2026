@@ -1,4 +1,17 @@
-﻿import re
+﻿"""
+yapar_parser.py - Lee y parsea archivos .yalp (formato YAPar)
+
+Formato esperado del archivo:
+    %token TOKEN_A TOKEN_B
+    IGNORE WS
+    %%
+    production:
+        TOKEN_A production TOKEN_B
+        | TOKEN_A
+    ;
+"""
+
+import re
 try:
     from .grammar import Grammar
 except ImportError:
@@ -11,6 +24,7 @@ class YAParParser:
         self.errors = []
 
     def parse_file(self, filepath):
+        """Lee y parsea un archivo .yalp. Retorna un objeto Grammar."""
         try:
             with open(filepath, 'r', encoding='utf-8') as f:
                 content = f.read()
@@ -20,6 +34,7 @@ class YAParParser:
         return self.parse_string(content, filepath)
 
     def parse_string(self, content, source_name="<string>"):
+        """Parsea el contenido de un archivo .yalp como string."""
         self.grammar = Grammar()
         self.errors = []
 
@@ -57,6 +72,7 @@ class YAParParser:
         return self.grammar
 
     def _parse_tokens(self, section, source_name):
+        """Parsea la sección de tokens (%token, IGNORE)."""
         for line_num, line in enumerate(section.split('\n'), 1):
             line = line.strip()
             if not line:
@@ -78,6 +94,7 @@ class YAParParser:
                     self._error(line_num, f"IGNORE sin token: '{line}'")
 
     def _parse_productions(self, section, source_name):
+        """Parsea la sección de producciones."""
         # Normalizar: unir líneas de continuación
         lines = section.split('\n')
         
@@ -156,11 +173,13 @@ class YAParParser:
             self._register_production(current_head, current_bodies)
 
     def _tokenize_body(self, body_str):
+        """Divide el cuerpo de una producción en símbolos."""
         if not body_str or body_str.strip() in ('ε', 'epsilon', ''):
             return ['ε']
         return body_str.split()
 
     def _register_production(self, head, bodies):
+        """Registra todas las alternativas de una producción en la gramática."""
         self.grammar.non_terminals.add(head)
         if not bodies:
             self.grammar.add_production(head, ['ε'])

@@ -1,4 +1,13 @@
-﻿try:
+﻿"""
+lr0_automaton.py - Construcción del Autómata LR(0)
+
+Implementa:
+  - closure(I): cierra un conjunto de items LR(0)
+  - goto(I, X): transición del autómata
+  - canonical_collection(): colección canónica de conjuntos LR(0)
+"""
+
+try:
     from .grammar import Grammar, LRItem, Production
 except ImportError:
     from grammar import Grammar, LRItem, Production
@@ -18,6 +27,12 @@ class LR0Automaton:
         self._build()
 
     def closure(self, items: set) -> frozenset:
+        """
+        CLOSURE(I):
+        Para cada item [A -> α • B β] en I,
+        agrega [B -> • γ] para cada producción B -> γ.
+        Repite hasta que no cambien.
+        """
         closure_set = set(items)
         changed = True
 
@@ -37,6 +52,11 @@ class LR0Automaton:
         return frozenset(closure_set)
 
     def goto(self, state: frozenset, symbol: str) -> frozenset:
+        """
+        GOTO(I, X):
+        Conjunto de items que resultan de avanzar el punto
+        sobre el símbolo X en el estado I.
+        """
         moved = set()
         for item in state:
             if item.dot_symbol == symbol:
@@ -46,6 +66,7 @@ class LR0Automaton:
         return self.closure(moved)
 
     def _build(self):
+        """Construye la colección canónica de conjuntos LR(0)."""
         # Estado inicial: closure del item inicial S' -> • S
         aug_prod = self.grammar.productions[0]  # S' -> S (primera después de augment)
         initial_item = LRItem(aug_prod, 0)
@@ -85,6 +106,7 @@ class LR0Automaton:
         return self.state_index.get(state, -1)
 
     def print_automaton(self):
+        """Imprime el autómata en formato legible."""
         print("=== AUTÓMATA LR(0) ===\n")
         for i, state in enumerate(self.states):
             print(f"Estado I{i}:")
@@ -97,6 +119,7 @@ class LR0Automaton:
             print(f"  goto(I{from_state}, {symbol}) = I{to_state}")
 
     def to_dict(self):
+        """Serializa el autómata a dict (para GUI/visualización)."""
         states_data = []
         for i, state in enumerate(self.states):
             states_data.append({

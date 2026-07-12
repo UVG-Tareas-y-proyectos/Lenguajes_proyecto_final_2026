@@ -1,10 +1,31 @@
-﻿from collections import deque
-from nfa import NFAState
+﻿"""
+dfa.py - Construcción de DFA por Subconjuntos
+
+Convierte un NFA (con epsilon-transiciones) en un DFA
+usando la construcción de subconjuntos (algoritmo de Rabin-Scott).
+"""
+
+from collections import deque
+
+try:
+    from .nfa import NFAState
+except ImportError:
+    from nfa import NFAState
 
 
 class DFABuilder:
-    # Construcción de subconjuntos: NFA -> DFA.
+    """
+    Construcción de subconjuntos: NFA -> DFA.
+
+    Cada estado del DFA corresponde a un conjunto de estados del NFA.
+    El DFA resultante se representa como tablas de transición.
+    """
+
     def epsilon_closure(self, states: set) -> frozenset:
+        """
+        Cierre epsilon de un conjunto de estados NFA.
+        Incluye todos los estados alcanzables solo por transiciones ε.
+        """
         stack  = list(states)
         result = set(states)
         while stack:
@@ -16,6 +37,7 @@ class DFABuilder:
         return frozenset(result)
 
     def _matches(self, key, char: str) -> bool:
+        """Verifica si una clave de transición NFA coincide con el carácter."""
         if key is None:                             # punto (cualquier carácter)
             return True
         if isinstance(key, tuple) and key[0] == 'class':
@@ -24,6 +46,10 @@ class DFABuilder:
         return key == char
 
     def _build_alphabet(self, nfa_start: NFAState) -> list:
+        """
+        Recolecta todos los caracteres relevantes del NFA.
+        Si hay clases negadas o comodines, expande el alfabeto ASCII.
+        """
         visited  = set()
         stack    = [nfa_start]
         chars    = set()
@@ -49,12 +75,24 @@ class DFABuilder:
                 stack.append(e)
 
         if has_wild:
-            chars.update(chr(c) for c in range(32, 127))
-            chars.update(['\n', '\t'])
+            try:
+                from .nfa import DEFAULT_ALPHABET
+            except ImportError:
+                from nfa import DEFAULT_ALPHABET
+            chars.update(DEFAULT_ALPHABET)
 
         return sorted(chars)
 
     def build(self, nfa_start: NFAState, accept_map: dict) -> dict:
+        """
+        Ejecuta la construcción de subconjuntos.
+
+        Retorna un diccionario con:
+          trans      - tabla de transición {estado: {char: estado}}
+          accepting  - estados de aceptación {estado: [índice_regla]}
+          start      - estado inicial (siempre 0)
+          num_states - número total de estados DFA
+        """
         alphabet      = self._build_alphabet(nfa_start)
         start_closure = self.epsilon_closure({nfa_start})
 

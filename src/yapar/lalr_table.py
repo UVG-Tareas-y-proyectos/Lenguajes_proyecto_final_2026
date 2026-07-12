@@ -1,4 +1,11 @@
-﻿try:
+﻿"""
+lalr_table.py - Construcción de tabla LALR(1)
+
+LALR fusiona estados LR(1) que tienen el mismo NÚCLEO (core),
+combinando sus lookaheads. Más poderoso que SLR, menos que LR(1).
+"""
+
+try:
     from .grammar import Grammar, LRItem, Production
     from .first_follow import compute_first, compute_follow, compute_first_of_string
     from .slr1_table import SLRTable
@@ -9,6 +16,8 @@ except ImportError:
 
 
 class LR1Automaton:
+    """Autómata LR(1) con items [A -> α • β, a] donde a es el lookahead."""
+
     def __init__(self, grammar: Grammar, first: dict):
         self.grammar = grammar
         self.first = first
@@ -22,6 +31,11 @@ class LR1Automaton:
         self._build()
 
     def closure1(self, items: frozenset) -> frozenset:
+        """
+        CLOSURE para items LR(1):
+        Si [A -> α • B β, a] ∈ I, para cada producción B -> γ
+        y para cada b ∈ FIRST(βa), agregar [B -> • γ, b]
+        """
         closure_set = set(items)
         changed = True
 
@@ -114,14 +128,24 @@ class LR1Automaton:
                 self.transitions[(state_idx, sym)] = self.state_index[next_state]
 
     def _item_core(self, item: LRItem):
+        """Núcleo de un item: (producción, posición del punto)."""
         return (item.production, item.dot_pos)
 
     def state_core(self, state: frozenset):
+        """Núcleo de un estado: conjunto de cores de sus items."""
         return frozenset(self._item_core(item) for item in state)
 
 
 class LALRTable(SLRTable):
+    """Tabla LALR(1): usa items LR(1) fusionados por núcleo."""
+
     def build_lalr_full(self, first: dict):
+        """
+        Construcción completa LALR(1):
+        1. Construir autómata LR(1)
+        2. Fusionar estados con el mismo núcleo (combinando lookaheads)
+        3. Construir tabla ACTION/GOTO desde los estados fusionados
+        """
         self.action = {}
         self.goto_table = {}
         self.conflicts = []
