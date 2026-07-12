@@ -9,7 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC = PROJECT_ROOT / "src"
 GENERATED = PROJECT_ROOT / "generated"
 
-for path in (SRC, SRC / "yapar", SRC / "yalex", SRC / "shared", SRC / "bridge"):
+for path in (PROJECT_ROOT, SRC, SRC / "yapar", SRC / "yalex", SRC / "shared", SRC / "bridge"):
     value = str(path)
     if value not in sys.path:
         sys.path.insert(0, value)
